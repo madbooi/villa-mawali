@@ -273,9 +273,9 @@ function addDays(isoDate, days) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Fade in real AI hero video seamlessly over hero-source.jpg
+  // Fade in hero video seamlessly on desktop/tablet (keep mobile on crisp photo)
   const heroVideo = document.getElementById("heroVideo");
-  if (heroVideo) {
+  if (heroVideo && window.innerWidth > 680) {
     const showVideo = () => {
       heroVideo.classList.add("is-ready");
       heroVideo.play().catch(() => {});

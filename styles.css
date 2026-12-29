@@ -1540,6 +1540,9 @@ video {
   .hero-img {
     object-position: center 72%;
   }
+  .hero-video {
+    display: none;
+  }
   .hero-gradient {
     background:
       linear-gradient(to bottom, rgba(22, 32, 27, 0.52) 0%, rgba(22, 32, 27, 0.08) 28%, rgba(22, 32, 27, 0.55) 62%, rgba(22, 32, 27, 0.88) 100%);
