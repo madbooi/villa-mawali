@@ -57,6 +57,9 @@
         <a href="#gallery" data-i18n="navGallery">Gallery</a>
         <a href="#rates" data-i18n="navRates">Direct Rate</a>
         <a href="#location" data-i18n="navLocation">Location</a>
+        <div class="drawer-cta">
+          <a href="#rates" class="btn btn-brass btn-full" data-i18n="navBook">Reserve Villa</a>
+        </div>
       </div>
     </nav>
   </header>
@@ -70,19 +73,8 @@
           src="assets/hero-source.jpg"
           alt="Villa Mawali private tropical pool and exterior in Legian, Kuta Bali"
           class="hero-img"
+          fetchpriority="high"
         >
-        <video
-          id="heroVideo"
-          class="hero-video"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="auto"
-          poster="assets/hero-source.jpg"
-        >
-          <source src="assets/hero.mp4" type="video/mp4">
-        </video>
         <div class="hero-gradient" aria-hidden="true"></div>
       </div>
 
@@ -199,7 +191,7 @@
             <span class="kicker" data-i18n="galKicker">PHOTOGRAPHY</span>
             <h2 data-i18n="galHeading">Inside Villa Mawali</h2>
           </div>
-          <p class="section-sub" data-i18n="galSub">Sunlit tropical architecture designed for effortless group living. Click any frame to inspect full size.</p>
+          <p class="section-sub" data-i18n="galSub">Sunlit tropical architecture designed for effortless group living. Tap any photo to inspect full size.</p>
         </div>
 
         <div class="bento-gallery reveal" id="bentoGallery"></div>
@@ -292,6 +284,9 @@
             referrerpolicy="no-referrer-when-downgrade"
             allowfullscreen>
           </iframe>
+          <a href="https://maps.app.goo.gl/jn2etx8sY6RQ8Qie9" target="_blank" rel="noopener noreferrer" class="map-open-pill" data-i18n="mapOpen">
+            Open in Google Maps &nearr;
+          </a>
         </div>
 
         <div class="location-copy reveal">
@@ -301,7 +296,7 @@
 
           <div class="walk-times">
             <div><strong>150 m</strong><span data-i18n="walk1">Kuta Beach</span></div>
-            <div><strong>40 m</strong><span data-i18n="walk2">Taste &amp; Cafés</span></div>
+            <div><strong>40 m</strong><span data-i18n="walk2">Dining &amp; Cafés</span></div>
             <div><strong>600 m</strong><span data-i18n="walk3">Legian Beach</span></div>
             <div><strong>3.8 km</strong><span data-i18n="walk4">DPS Airport</span></div>
           </div>

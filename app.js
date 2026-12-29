@@ -140,7 +140,7 @@ const I18N = {
     spaceCta: "Reserve Entire Villa",
     galKicker: "PHOTOGRAPHY",
     galHeading: "Inside Villa Mawali",
-    galSub: "Sunlit tropical architecture designed for effortless group living. Click any frame to inspect full size.",
+    galSub: "Sunlit tropical architecture designed for effortless group living. Tap any photo to inspect full size.",
     lifeKicker: "BUILT FOR FAMILIES & GROUPS",
     lifeHeading: "More space than five hotel rooms — at a fraction of the cost.",
     lifeDesc: "Instead of splitting your group across separate hotel floors, Villa Mawali brings everyone under one tropical roof with private bedrooms for quiet sleep and a central pool courtyard for shared meals, drinks, and late-night swims.",
@@ -159,9 +159,10 @@ const I18N = {
     locHeading: "Quiet laneway, 2 minutes to the sand.",
     locAddress: "Off Jalan Benesari, Kuta / Legian, Kabupaten Badung, Bali 80361",
     walk1: "Kuta Beach",
-    walk2: "Taste & Cafés",
+    walk2: "Dining & Cafés",
     walk3: "Legian Beach",
     walk4: "DPS Airport",
+    mapOpen: "Open in Google Maps ↗",
     footerBio: "Villa Mawali is an exclusive 5-bedroom, 5-bathroom private pool estate tucked down a peaceful laneway off Jalan Benesari in Kuta, Bali — designed for families and groups of up to 10 guests seeking space, privacy, and walkable beach access.",
     awardKicker: "BOOKING.COM EXCEPTIONAL",
     awardTitle: "10/10 Location & Staff",
@@ -229,9 +230,10 @@ const I18N = {
     locHeading: "Gang tenang, 2 menit ke pasir Pantai Kuta.",
     locAddress: "Gang Jl. Benesari, Kuta / Legian, Kabupaten Badung, Bali 80361",
     walk1: "Pantai Kuta",
-    walk2: "Taste & Kafe",
+    walk2: "Resto & Kafe",
     walk3: "Pantai Legian",
     walk4: "Bandara DPS",
+    mapOpen: "Buka di Google Maps ↗",
     footerBio: "Villa Mawali adalah vila kolam renang pribadi 5 kamar tidur & 5 kamar mandi di gang tenang Jl. Benesari, Kuta, Bali — ideal untuk keluarga dan rombongan hingga 10 tamu.",
     awardKicker: "BOOKING.COM LUAR BIASA",
     awardTitle: "10/10 Lokasi & Staf",
@@ -301,6 +303,7 @@ document.addEventListener("DOMContentLoaded", () => {
     navToggle.classList.toggle("is-open", open);
     navToggle.setAttribute("aria-expanded", String(open));
     mobileDrawer.setAttribute("aria-hidden", String(!open));
+    document.body.style.overflow = open ? "hidden" : "";
   }
   if (navToggle && mobileDrawer) {
     navToggle.addEventListener("click", () => {
