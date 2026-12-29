@@ -14,10 +14,12 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2316201b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='32' fill='%23dfc499'%3EM%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Native CSS Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true"></div>
   <!-- Minimal Top Navigation -->
   <header class="site-header" id="siteHeader">
     <div class="wrap header-row">
@@ -92,10 +94,10 @@
 
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow" data-i18n="heroEyebrow">ENTIRE PRIVATE ESTATE · JL. BENESARI, KUTA</p>
-          <h1>Villa Mawali</h1>
+          <p class="eyebrow" data-i18n="heroEyebrow">WHOLE PRIVATE VILLA · JL. BENESARI, KUTA</p>
+          <h1 class="line-mask"><span>Villa Mawali</span></h1>
           <p class="hero-lead" data-i18n="heroLead">
-            Five private ensuite bedrooms, a sun-drenched courtyard pool, and an outdoor bar — reserved exclusively for your family or group, two minutes from Kuta Beach.
+            Five ensuite bedrooms, a private courtyard pool, and an outdoor bar — all yours, two minutes on foot from Kuta Beach.
           </p>
           <div class="hero-cta-row">
             <a href="#rates" class="btn btn-brass" data-i18n="heroCta">Check Direct Dates</a>
@@ -131,15 +133,15 @@
       <div class="wrap">
         <div class="editorial-intro">
           <div class="intro-left reveal">
-            <span class="kicker" data-i18n="estateKicker">PRIVATE SANCTUARY FOR UP TO 10</span>
-            <h2 data-i18n="estateHeading">One address, five private suites — never shared with strangers.</h2>
+            <span class="kicker" data-i18n="estateKicker">WHOLE VILLA · UP TO 10 GUESTS</span>
+            <h2 class="line-mask"><span data-i18n="estateHeading">One villa, five ensuite rooms — never shared with strangers.</span></h2>
           </div>
           <div class="intro-right reveal">
             <p data-i18n="estateBody1">
-              Tucked down a quiet laneway off Jalan Benesari in Legian, Villa Mawali gives your group the rare luxury of a ground-floor 5-bedroom private-pool residence just 150 meters from Kuta Beach. Rated 9.7 Exceptional with perfect 10/10 scores for Staff, Cleanliness, Comfort, and Location.
+              Down a quiet lane off Jalan Benesari, Villa Mawali gives your family or crew a whole ground-floor 5-bedroom pool villa just 150 meters from Kuta Beach. Rated 9.7 on Booking.com with perfect 10/10 scores for Staff, Cleanliness, Comfort, and Location.
             </p>
             <p data-i18n="estateBody2">
-              Every reservation grants complete, private access to all five air-conditioned bedrooms (11 beds total), five ensuite bathrooms with soaking tubs and rain showers, a full kitchen, cable TV lounge, and daily housekeeping.
+              Every booking gets the whole place: all five AC bedrooms (11 beds total), five ensuite bathrooms with soaking tubs and rain showers, a full kitchen, cable TV lounge, and daily housekeeping.
             </p>
           </div>
         </div>
@@ -175,7 +177,7 @@
         <div class="spaces-head reveal">
           <div>
             <span class="kicker kicker-light" data-i18n="spacesKicker">ALL INCLUDED WITH YOUR STAY</span>
-            <h2 data-i18n="spacesHeading">Explore the Estate Spaces</h2>
+            <h2 class="line-mask"><span data-i18n="spacesHeading">Inside the Villa</span></h2>
           </div>
           <div class="space-tabs" role="tablist" aria-label="Villa spaces" id="spaceTabs"></div>
         </div>
@@ -201,9 +203,9 @@
         <div class="section-head-split reveal">
           <div>
             <span class="kicker" data-i18n="galKicker">PHOTOGRAPHY</span>
-            <h2 data-i18n="galHeading">Inside Villa Mawali</h2>
+            <h2 class="line-mask"><span data-i18n="galHeading">Real Photos of Villa Mawali</span></h2>
           </div>
-          <p class="section-sub" data-i18n="galSub">Sunlit tropical architecture designed for effortless group living. Tap any photo to inspect full size.</p>
+          <p class="section-sub" data-i18n="galSub">Five bedrooms wrapped around one private pool courtyard. Tap any photo to inspect full size.</p>
         </div>
 
         <div class="bento-gallery reveal" id="bentoGallery"></div>
@@ -223,13 +225,34 @@
         </div>
 
         <div class="lifestyle-copy reveal">
-          <span class="kicker" data-i18n="lifeKicker">BUILT FOR FAMILIES &amp; GROUPS</span>
-          <h2 data-i18n="lifeHeading">More space than five hotel rooms — at a fraction of the cost.</h2>
+          <span class="kicker" data-i18n="lifeKicker">BUILT FOR FAMILIES &amp; CREWS</span>
+          <h2 class="line-mask"><span data-i18n="lifeHeading">More room than five hotel suites — and everyone's under one roof.</span></h2>
           <p data-i18n="lifeDesc">
-            Instead of splitting your group across separate hotel floors, Villa Mawali brings everyone under one tropical roof with private bedrooms for quiet sleep and a central pool courtyard for shared meals, drinks, and late-night swims.
+            No splitting your group across different hotel floors. Private AC bedrooms when you want quiet sleep, and a central courtyard pool for morning coffee, cold drinks, and late-night swims.
           </p>
           <div class="perks-grid" id="perksGrid"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- 5B. Continuous Guest Reviews Marquee + 4-Step Direct Booking -->
+    <section class="reviews-band" id="reviews">
+      <div class="wrap reviews-head reveal">
+        <span class="kicker kicker-light" data-i18n="revKicker">VERIFIED GUEST PROOF</span>
+        <h2 class="line-mask"><span data-i18n="revHeading">9.7 / 10 Exceptional · 10/10 Staff, Cleanliness &amp; Location</span></h2>
+      </div>
+      <div class="marquee" aria-label="Villa Mawali guest highlights">
+        <div class="marquee-track" id="reviewsTrack"></div>
+      </div>
+    </section>
+
+    <section class="section section-sand" id="steps">
+      <div class="wrap">
+        <div class="steps-head reveal">
+          <span class="kicker" data-i18n="stepsKicker">HOW DIRECT BOOKING WORKS</span>
+          <h2 class="line-mask"><span data-i18n="stepsHeading">From screen to pool lounger in four steps.</span></h2>
+        </div>
+        <div class="steps-grid reveal" id="stepsGrid"></div>
       </div>
     </section>
 
@@ -275,10 +298,10 @@
             <div class="quote-box" id="quoteBox"></div>
 
             <a href="#" id="confirmWaBtn" target="_blank" rel="noopener noreferrer" class="btn btn-brass btn-full" data-i18n="btnWa">
-              Confirm Dates on WhatsApp
+              Ask About These Dates on WhatsApp
             </a>
             <p class="form-footnote" data-i18n="formFootnote">
-              No card charged today · Instant direct chat with our Kuta villa team (+62 813-3874-6365)
+              Opens WhatsApp with your dates &amp; estimate already filled in · No card charged today
             </p>
           </form>
         </div>

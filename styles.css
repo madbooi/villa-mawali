@@ -26,12 +26,73 @@ html {
 
 body {
   margin: 0;
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: var(--paper);
   color: var(--ink);
   line-height: 1.65;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+.estate-rating,
+.estate-facts strong,
+.stat-cell strong,
+.quote-row strong,
+.quote-row span:last-child,
+.walk-times strong,
+.award-seal strong,
+.step-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native CSS Top Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--brass);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 120;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll(root)) {
+  @keyframes mawali-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .scroll-progress {
+    animation: mawali-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* Descender-Safe Masked Line Reveal */
+.line-mask {
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.line-mask > span {
+  display: inline-block;
+  transform: translateY(108%);
+  transition: transform 920ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.line-mask.is-visible > span {
+  transform: translateY(0);
 }
 
 a:focus-visible,
@@ -96,7 +157,7 @@ video {
 }
 
 .brand-main {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 1.25rem;
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -422,7 +483,7 @@ video {
 
 .hero h1 {
   margin: 0 0 1rem;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: clamp(3.1rem, 7vw, 5.4rem);
   font-weight: 400;
   line-height: 1.02;
@@ -475,7 +536,7 @@ video {
 }
 
 .estate-rating strong {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 1.35rem;
   color: #fff;
 }
@@ -489,7 +550,7 @@ video {
 
 .estate-facts strong {
   display: block;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 1.45rem;
   font-weight: 500;
   color: #fff;
@@ -540,7 +601,7 @@ video {
 
 .section h2 {
   margin: 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: clamp(2.1rem, 4.2vw, 3.1rem);
   font-weight: 400;
   line-height: 1.14;
@@ -576,7 +637,7 @@ video {
 
 .stat-cell strong {
   display: block;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 1.4rem;
   font-weight: 500;
   color: var(--ink);
@@ -667,7 +728,7 @@ video {
 
 .space-info h3 {
   margin: 0 0 0.85rem;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 2rem;
   font-weight: 400;
   line-height: 1.15;
@@ -819,6 +880,121 @@ video {
   font-size: 0.82rem;
   color: var(--muted);
   line-height: 1.5;
+}
+
+/* 5B. Guest Reviews Marquee & 4-Step Direct Booking */
+.reviews-band {
+  background: var(--forest);
+  color: #faf8f4;
+  padding: 4.5rem 0;
+  overflow: hidden;
+}
+
+.reviews-head {
+  text-align: center;
+  margin-bottom: 2.25rem;
+}
+
+.reviews-head h2 {
+  font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+  letter-spacing: -0.015em;
+}
+
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+  animation: mawali-marquee 48s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes mawali-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.review-card {
+  width: min(370px, 82vw);
+  flex-shrink: 0;
+  background: rgba(250, 248, 244, 0.06);
+  border: 1px solid rgba(250, 248, 244, 0.14);
+  padding: 1.5rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.review-quote {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 1.52;
+  color: #faf8f4;
+}
+
+.review-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  color: rgba(250, 248, 244, 0.72);
+}
+
+.review-foot strong {
+  color: #dfc499;
+  font-weight: 600;
+}
+
+.steps-head {
+  max-width: 620px;
+  margin-bottom: 2.25rem;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.step-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 1.5rem 1.4rem;
+}
+
+.step-num {
+  display: inline-block;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.7rem;
+  color: var(--brass);
+  line-height: 1;
+  margin-bottom: 0.7rem;
+}
+
+.step-card h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  font-size: 1.15rem;
+  margin: 0 0 0.45rem;
+  color: var(--ink);
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.58;
 }
 
 /* 6. Inline Direct Rate Estimator Panel */
@@ -1023,7 +1199,7 @@ video {
 
 .walk-times strong {
   display: block;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 1.35rem;
   color: var(--ink);
 }
@@ -1099,7 +1275,7 @@ video {
 }
 
 .fw-main {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 1.5rem;
   letter-spacing: 0.22em;
   line-height: 1.1;
@@ -1141,7 +1317,7 @@ video {
 }
 
 .award-seal strong {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 1.25rem;
 }
 
@@ -1166,7 +1342,7 @@ video {
 }
 
 .award-meta strong {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 1.05rem;
   color: var(--ink);
 }
@@ -1178,7 +1354,7 @@ video {
 
 .footer-col h3 {
   margin: 0 0 1.25rem;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 1.55rem;
   font-weight: 400;
   color: var(--ink);
@@ -1478,6 +1654,9 @@ video {
   .stat-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .stat-bar .stat-cell:last-child {
     grid-column: 1 / -1;
   }
@@ -1616,6 +1795,19 @@ video {
 
   .section {
     padding: 3rem 0;
+  }
+  .reviews-band {
+    padding: 3rem 0;
+  }
+  .steps-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+  .step-card {
+    padding: 1.15rem 1.15rem;
+  }
+  .line-mask > span {
+    transition-duration: 600ms;
   }
   .section h2 {
     font-size: clamp(1.75rem, 7.2vw, 2.25rem);

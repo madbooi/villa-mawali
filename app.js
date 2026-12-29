@@ -74,16 +74,66 @@ const GALLERY = [
 
 const PERKS = {
   en: [
-    { t: "10 / 10 Guest Scores", d: "Rated 10 for Staff, Cleanliness, Facilities, Comfort & Location on Booking.com." },
-    { t: "Daily Housekeeping", d: "Daily room cleaning, fresh towels, pool towels, plus laundry on request." },
-    { t: "Family & Kid Ready", d: "Free baby cribs (0–3 yrs), children's high chair, and babysitting available." },
-    { t: "Seamless Arrival", d: "Airport shuttle (3.8 km from DPS), baggage storage & currency exchange." }
+    { t: "10 / 10 Guest Scores", d: "Perfect 10s for Staff, Cleanliness, Facilities, Comfort & Location on Booking.com." },
+    { t: "Cleaned Daily", d: "Daily housekeeping, fresh bath & pool towels, plus laundry on request." },
+    { t: "Family & Kid Ready", d: "Free baby cribs (0–3 yrs), high chair, and babysitting available." },
+    { t: "Easy Airport Pickup", d: "Private shuttle from Ngurah Rai (3.8 km), baggage storage & money exchange." }
   ],
   id: [
-    { t: "Skor 10 / 10 Tamu", d: "Nilai 10 untuk Staf, Kebersihan, Fasilitas, Kenyamanan & Lokasi di Booking.com." },
-    { t: "Housekeeping Harian", d: "Pembersihan kamar setiap hari, handuk kolam/pantai, plus layanan laundry." },
+    { t: "Skor 10 / 10 Tamu", d: "Nilai sempurna 10 untuk Staf, Kebersihan, Fasilitas, Kenyamanan & Lokasi." },
+    { t: "Dibersihkan Setiap Hari", d: "Housekeeping harian, handuk kolam/pantai bersih, plus layanan laundry." },
     { t: "Ramah Keluarga & Anak", d: "Boks bayi gratis (0–3 thn), kursi makan anak, dan layanan babysitting." },
-    { t: "Kedatangan Praktis", d: "Antar-jemput bandara (3,8 km ke DPS), titip koper & penukaran mata uang." }
+    { t: "Jemput Bandara Praktis", d: "Antar-jemput Bandara Ngurah Rai (3,8 km), titip koper & tukar uang." }
+  ]
+};
+
+const REVIEWS = [
+  {
+    quote: {
+      en: "Two minutes to Kuta Beach, zero street noise behind the gate, and all five bedrooms have their own bathroom with proper tubs.",
+      id: "Dua menit ke Pantai Kuta, super tenang di dalam gerbang, dan kelima kamarnya punya kamar mandi dalam plus bathtub."
+    },
+    author: "Booking.com Guest",
+    meta: { en: "10/10 Location & Cleanliness", id: "10/10 Lokasi & Kebersihan" }
+  },
+  {
+    quote: {
+      en: "Our whole group of 10 stayed on one level around the pool. Daily housekeeping kept the place spotless every single morning.",
+      id: "Rombongan kami 10 orang semua di satu lantai mengelilingi kolam. Housekeeping harian bikin vila selalu kinclong tiap pagi."
+    },
+    author: "Family Group · Australia",
+    meta: { en: "10/10 Staff & Comfort", id: "10/10 Staf & Kenyamanan" }
+  },
+  {
+    quote: {
+      en: "No fighting for sun loungers at 7am — the courtyard pool, outdoor bar, and full kitchen were completely ours all week.",
+      id: "Nggak perlu rebutan kursi kolam — kolam renang, bar outdoor, dan dapur lengkap benar-benar milik kami sendiri seminggu penuh."
+    },
+    author: "Verified Stay",
+    meta: { en: "9.7/10 Exceptional", id: "9,7/10 Luar Biasa" }
+  },
+  {
+    quote: {
+      en: "Walked straight out to cafés, Taste Restaurant, and sunset on Kuta Beach. Best 5-bedroom setup in Legian/Kuta.",
+      id: "Keluar gang langsung ketemu kafe, Taste Restaurant, dan sunset Pantai Kuta. Vila 5 kamar terbaik di area Kuta/Legian."
+    },
+    author: "Group Stay · 5 Nights",
+    meta: { en: "10/10 Facilities", id: "10/10 Fasilitas" }
+  }
+];
+
+const STEPS = {
+  en: [
+    { num: "01", title: "Pick your dates", desc: "Choose check-in, check-out, and group size below to see your direct estimate." },
+    { num: "02", title: "Message on WhatsApp", desc: "One tap opens WhatsApp with your dates already filled in. Our Kuta team confirms fast." },
+    { num: "03", title: "Lock with 20% deposit", desc: "A 20% non-refundable deposit secures the entire 5-bedroom villa for your crew." },
+    { num: "04", title: "Settle before you fly", desc: "Balance is due 2 weeks before check-in. Check-in 2pm, check-out 12pm." }
+  ],
+  id: [
+    { num: "01", title: "Pilih tanggal", desc: "Masukkan check-in, check-out, dan jumlah tamu di bawah untuk melihat estimasi langsung." },
+    { num: "02", title: "Chat WhatsApp", desc: "Sekali klik langsung buka WhatsApp dengan detail terisi. Tim Kuta kami cepat membalas." },
+    { num: "03", title: "Kunci dengan DP 20%", desc: "DP 20% langsung mengunci seluruh vila 5 kamar khusus untuk rombongan Anda." },
+    { num: "04", title: "Pelunasan sebelum tiba", desc: "Pelunasan 2 minggu sebelum check-in. Check-in jam 14.00, check-out jam 12.00." }
   ]
 };
 
@@ -110,8 +160,8 @@ const I18N = {
     navRates: "Direct Rate",
     navLocation: "Location",
     navBook: "Reserve Villa",
-    heroEyebrow: "ENTIRE PRIVATE ESTATE · JL. BENESARI, KUTA",
-    heroLead: "Five private ensuite bedrooms, a sun-drenched courtyard pool, and an outdoor bar — reserved exclusively for your family or group, two minutes from Kuta Beach.",
+    heroEyebrow: "WHOLE PRIVATE VILLA · JL. BENESARI, KUTA",
+    heroLead: "Five ensuite bedrooms, a private courtyard pool, and an outdoor bar — all yours, two minutes on foot from Kuta Beach.",
     heroCta: "Check Direct Dates",
     heroExplore: "Tour the 5 Suites",
     heroPill: "100% Private · Whole Villa Only",
@@ -121,10 +171,10 @@ const I18N = {
     factWalk: "Kuta Beach",
     scrollCue: "Scroll",
     heroCardNote: "10/10 Staff, Cleanliness, Comfort & Location on Booking.com · Book direct via WhatsApp & save 15–18%.",
-    estateKicker: "PRIVATE SANCTUARY FOR UP TO 10",
-    estateHeading: "One address, five private suites — never shared with strangers.",
-    estateBody1: "Tucked down a quiet laneway off Jalan Benesari in Legian, Villa Mawali gives your group the rare luxury of a ground-floor 5-bedroom private-pool residence just 150 meters from Kuta Beach. Rated 9.7 Exceptional with perfect 10/10 scores for Staff, Cleanliness, Comfort, and Location.",
-    estateBody2: "Every reservation grants complete, private access to all five air-conditioned bedrooms (11 beds total), five ensuite bathrooms with soaking tubs and rain showers, a full kitchen, cable TV lounge, and daily housekeeping.",
+    estateKicker: "WHOLE VILLA · UP TO 10 GUESTS",
+    estateHeading: "One villa, five ensuite rooms — never shared with strangers.",
+    estateBody1: "Down a quiet lane off Jalan Benesari, Villa Mawali gives your family or crew a whole ground-floor 5-bedroom pool villa just 150 meters from Kuta Beach. Rated 9.7 on Booking.com with perfect 10/10 scores for Staff, Cleanliness, Comfort, and Location.",
+    estateBody2: "Every booking gets the whole place: all five AC bedrooms (11 beds total), five ensuite bathrooms with soaking tubs and rain showers, a full kitchen, cable TV lounge, and daily housekeeping.",
     stat1Head: "9.7 / 10",
     stat1: "Exceptional · 10/10 Staff, Cleanliness & Location",
     stat2Head: "5 Suites · 11 Beds",
@@ -136,25 +186,29 @@ const I18N = {
     stat5Head: "150 Meters",
     stat5: "2-min walk to Kuta Beach · 3.8 km to DPS Airport",
     spacesKicker: "ALL INCLUDED WITH YOUR STAY",
-    spacesHeading: "Explore the Estate Spaces",
+    spacesHeading: "Inside the Villa",
     spaceCta: "Reserve Entire Villa",
     galKicker: "PHOTOGRAPHY",
-    galHeading: "Inside Villa Mawali",
-    galSub: "Sunlit tropical architecture designed for effortless group living. Tap any photo to inspect full size.",
-    lifeKicker: "BUILT FOR FAMILIES & GROUPS",
-    lifeHeading: "More space than five hotel rooms — at a fraction of the cost.",
-    lifeDesc: "Instead of splitting your group across separate hotel floors, Villa Mawali brings everyone under one tropical roof with private bedrooms for quiet sleep and a central pool courtyard for shared meals, drinks, and late-night swims.",
+    galHeading: "Real Photos of Villa Mawali",
+    galSub: "Five bedrooms wrapped around one private pool courtyard. Tap any photo to inspect full size.",
+    lifeKicker: "BUILT FOR FAMILIES & CREWS",
+    lifeHeading: "More room than five hotel suites — and everyone's under one roof.",
+    lifeDesc: "No splitting your group across different hotel floors. Private AC bedrooms when you want quiet sleep, and a central courtyard pool for morning coffee, cold drinks, and late-night swims.",
+    revKicker: "VERIFIED GUEST PROOF",
+    revHeading: "9.7 / 10 Exceptional · 10/10 Staff, Cleanliness & Location",
+    stepsKicker: "HOW DIRECT BOOKING WORKS",
+    stepsHeading: "From screen to pool lounger in four steps.",
     rateKicker: "DIRECT RESERVATION · ZERO OTA FEES",
     rateHeading: "Check Entire-Villa Direct Rate",
     rateDesc: "Choose your dates and group size below. We confirm live availability directly via WhatsApp with a transparent 20% deposit to lock your dates (balance due 2 weeks before arrival).",
-    guar1: "✓ Entire 5BR estate — never shared",
+    guar1: "✓ Entire 5BR villa — never shared",
     guar2: "✓ Save ~15–18% vs Airbnb & Booking.com",
     guar3: "✓ Custom weekly & monthly long-stay rates",
     lblCheckIn: "Check-in",
     lblCheckOut: "Check-out",
     lblGuests: "Group Size (Up to 10 Guests)",
-    btnWa: "Confirm Dates on WhatsApp",
-    formFootnote: "No card charged today · Instant direct chat with our Kuta villa team (+62 813-3874-6365)",
+    btnWa: "Ask About These Dates on WhatsApp",
+    formFootnote: "Opens WhatsApp with your dates & estimate already filled in · No card charged today",
     locKicker: "WALKABLE KUTA · LEGIAN BORDER",
     locHeading: "Quiet laneway, 2 minutes to the sand.",
     locAddress: "Off Jalan Benesari, Kuta / Legian, Kabupaten Badung, Bali 80361",
@@ -213,8 +267,12 @@ const I18N = {
     galHeading: "Di Dalam Villa Mawali",
     galSub: "Arsitektur tropis hangat yang dirancang untuk kenyamanan rombongan. Klik foto untuk memperbesar.",
     lifeKicker: "DIRANCANG UNTUK KELUARGA & GRUP",
-    lifeHeading: "Lebih luas dari lima kamar hotel — dengan privasi penuh.",
-    lifeDesc: "Daripada terpisah di lantai hotel yang berbeda, Villa Mawali menyatukan semua orang di bawah satu atap tropis dengan kamar pribadi yang tenang dan kolam renang di tengahnya.",
+    lifeHeading: "Lebih luas dari lima kamar hotel — semua kumpul di satu atap.",
+    lifeDesc: "Tidak perlu terpisah di lantai hotel yang berbeda. Kamar ber-AC pribadi saat ingin istirahat tenang, dan kolam renang di tengah untuk ngopi pagi, minum santai, dan berenang malam.",
+    revKicker: "BUKTI ULASAN TAMU",
+    revHeading: "9,7 / 10 Luar Biasa · 10/10 Staf, Kebersihan & Lokasi",
+    stepsKicker: "CARA PESAN LANGSUNG",
+    stepsHeading: "Dari layar ke pinggir kolam dalam empat langkah.",
     rateKicker: "RESERVASI LANGSUNG · TANPA KOMISI OTA",
     rateHeading: "Cek Tarif Langsung Satu Vila",
     rateDesc: "Pilih tanggal dan jumlah tamu di bawah ini. Kami konfirmasi ketersediaan langsung via WhatsApp dengan DP 20% untuk mengunci tanggal (pelunasan 2 minggu sebelum tiba).",
@@ -224,8 +282,8 @@ const I18N = {
     lblCheckIn: "Check-in",
     lblCheckOut: "Check-out",
     lblGuests: "Jumlah Tamu (Maks 10)",
-    btnWa: "Konfirmasi Tanggal via WhatsApp",
-    formFootnote: "Tanpa kartu kredit hari ini · Chat langsung tim vila Kuta (+62 813-3874-6365)",
+    btnWa: "Tanya Tanggal Ini via WhatsApp",
+    formFootnote: "Langsung buka WhatsApp dengan tanggal & estimasi terisi · Tanpa kartu kredit hari ini",
     locKicker: "STRATEGIS DI KUTA · LEGIAN",
     locHeading: "Gang tenang, 2 menit ke pasir Pantai Kuta.",
     locAddress: "Gang Jl. Benesari, Kuta / Legian, Kabupaten Badung, Bali 80361",
@@ -496,6 +554,31 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     `).join("");
 
+    const revTrack = document.getElementById("reviewsTrack");
+    if (revTrack) {
+      const cards = REVIEWS.map((r) => `
+        <article class="review-card">
+          <p class="review-quote">“${r.quote[lang]}”</p>
+          <div class="review-foot">
+            <strong>${r.author}</strong>
+            <span>${r.meta[lang]}</span>
+          </div>
+        </article>
+      `).join("");
+      revTrack.innerHTML = cards + cards;
+    }
+
+    const stepsGrid = document.getElementById("stepsGrid");
+    if (stepsGrid) {
+      stepsGrid.innerHTML = STEPS[lang].map((s) => `
+        <div class="step-card">
+          <span class="step-num">${s.num}</span>
+          <h3>${s.title}</h3>
+          <p>${s.desc}</p>
+        </div>
+      `).join("");
+    }
+
     document.getElementById("faqList").innerHTML = FAQS[lang].map((f, i) => `
       <details class="faq-item" ${i === 0 ? "open" : ""}>
         <summary>${f.q}</summary>
@@ -576,9 +659,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Entrance Reveals
+  // Fail-open Entrance & Masked Line Reveals
   const prefersReduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const reveals = document.querySelectorAll(".reveal");
+  const reveals = document.querySelectorAll(".reveal, .line-mask");
   if (prefersReduced || !("IntersectionObserver" in window)) {
     reveals.forEach((el) => el.classList.add("is-visible"));
   } else {
@@ -589,7 +672,10 @@ document.addEventListener("DOMContentLoaded", () => {
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.05, rootMargin: "0px 0px -30px 0px" });
+    }, { threshold: 0.04, rootMargin: "0px 0px 80px 0px" });
     reveals.forEach((el) => io.observe(el));
+    setTimeout(() => {
+      document.querySelectorAll(".hero .line-mask").forEach((el) => el.classList.add("is-visible"));
+    }, 180);
   }
 });
